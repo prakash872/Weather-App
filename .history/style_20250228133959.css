@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Miniver&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,200;0,400;0,500;0,600;0,800;1,200&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+    /* background-color: black; */
+    box-sizing: border-box;
+}
+.card{
+    background-color: rgb(14, 14, 14);
+    display: grid;
+    place-content: center;
+  text-align: center;
+}
+.container{
+    background: linear-gradient(to right, rgb(19, 147, 60), blue);
+    max-width: 600px;
+    margin:50px 20px 0 0;
+    padding: 10px;
+    border-radius: 30px;
+}
+header input{
+    margin: 10px;
+    padding: 15px;
+    border-radius: 10px;
+}
+.container .button img{
+   width: 30px;
+   height: 30px;
+}
+.col{
+    gap: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+    

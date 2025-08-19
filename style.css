@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Miniver&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,200;0,400;0,500;0,600;0,800;1,200&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    font-size: medium;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+body{
+    background-color: rgb(14, 14, 14);
+
+}
+.card{
+    margin: 24px auto 0;
+    background: linear-gradient(135deg, rgb(133, 133, 175), rgb(172, 139, 139), rgb(151, 182, 151));
+    max-width: 400px;
+    border-radius:30px ;
+    text-align: center;
+    
+}
+.weather img{
+    width: 120px;
+    height: 120px;
+}
+
+.weather h1{
+    font-size: 50px;
+}
+h2{
+    font-size: 35px;
+}
+.search{
+    width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.search input{
+    border: 0;
+    outline: 0;
+    flex: 1;
+    margin: 25px ;
+    background-color: aliceblue;
+    color: black;
+    padding: 15px 20px;
+    border-radius: 30px;
+}
+
+button{
+    /* top: 330px; */
+    width: 60px;
+    height: 60px;
+    margin-right: 20px;
+    border: 0;
+    outline: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+button:hover{
+    transform: scale(1.2);
+}
+.col{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.col img{
+    width: 70px;
+    height: 70px;
+    background-color: rgb(51, 92, 92,0.2);
+    border-radius:50%;
+    
+}
+#humidity{
+    margin-left: 20px;
+}
+.w{
+    margin-right: 10px;
+}
+    
+
+    
+    

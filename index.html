@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <div class="search">
+      <input type="text" placeholder="Enter your city name">
+      <button><img src="search.png" alt="-"> </button>
+    </div>
+    <div class="weather" style="display: none;">
+      <img src="clouds.png" alt="-" class="sky">
+      <h1 class="temp">22°C</h1>
+      <h2 class="city">City</h2>
+      <div class="col">
+        <img src="humidity.png" alt="">
+        <div>
+          <p class="humidity">44%</p>
+          <p>Humidity</p>
+        </div>
+        <img src="wind.png" alt="">
+        <div class="w">
+          <p class="wind">44 Km/h</p>
+          <p>Wind speed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apikey = "1bbacb2abfe9d8d0563eefb93762479d";
+    const apiurl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+    const searchbox = document.querySelector("input");
+    const searchbutton = document.querySelector("button");
+    const sky = document.querySelector(".sky");
+
+    async function checkweather(city) {
+      const response = await fetch(apiurl + city + `&appid=${apikey}`);
+
+      if (response.status == 404) {
+        alert("City not found ❌");
+        return;
+      }
+
+      const data = await response.json();
+      console.log(data);
+
+      document.querySelector(".city").innerHTML = data.name;
+      document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+      document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+      document.querySelector(".wind").innerHTML = data.wind.speed + " Km/h";
+
+      if (data.weather[0].main === "Clouds") {
+        sky.src = "clouds.png";
+      } else if (data.weather[0].main === "Clear") {
+        sky.src = "clear.png";
+      } else if (data.weather[0].main === "Drizzle") {
+        sky.src = "drizzle.png";
+      } else if (data.weather[0].main === "Mist") {
+        sky.src = "mist.png";
+      } else if (data.weather[0].main === "Rain") {
+        sky.src = "rain.png";
+      }
+
+      document.querySelector(".weather").style.display = "block";
+    }
+
+    searchbutton.addEventListener("click", () => {
+      checkweather(searchbox.value);
+    });
+  </script>
+</body>
+</html>
